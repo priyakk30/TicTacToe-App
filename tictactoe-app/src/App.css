@@ -1,70 +1,207 @@
 
+/* Main Game */
 .game {
   text-align: center;
-  font-family: Arial, sans-serif;
-  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+  color: #ffffff;
 }
 
+/* Game Heading */
+.game h1 {
+  font-size: 42px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 0 15px #818cf8;
+  margin-bottom: 25px;
+}
+
+/* Game Modes */
 .modes {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 20px;
+  gap: 12px;
+  margin: 25px 0;
 }
 
 button {
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .modes button,
 .online-panel button,
 .room-info button,
 .reset {
-  padding: 12px 18px;
+  padding: 13px 22px;
   border: none;
-  border-radius: 6px;
-  background: #2563eb;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+}
+
+.modes button:hover,
+.online-panel button:hover,
+.room-info button:hover,
+.reset:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #818cf8, #c084fc);
+  box-shadow: 0 7px 22px rgba(147, 51, 234, 0.5);
+}
+
+/* Online Panel */
+.online-panel,
+.room-info {
+  margin: 25px auto;
+  padding: 22px;
+  max-width: 350px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Online Input */
+.online-panel input {
+  padding: 13px;
+  width: 85%;
+  margin: 10px;
+  box-sizing: border-box;
+  border: 2px solid #6366f1;
+  border-radius: 8px;
+  outline: none;
+  background: #1e1b4b;
   color: white;
   font-size: 15px;
 }
 
-.online-panel,
-.room-info {
-  margin: 20px auto;
-  padding: 15px;
-  max-width: 350px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
+.online-panel input:focus {
+  border-color: #c084fc;
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.5);
 }
 
-.online-panel input {
-  padding: 12px;
-  width: 80%;
-  margin: 10px;
-  box-sizing: border-box;
+.online-panel input::placeholder {
+  color: #cbd5e1;
 }
 
+/* Game Board */
 .board {
   display: grid;
   grid-template-columns: repeat(3, 100px);
   grid-template-rows: repeat(3, 100px);
   justify-content: center;
-  gap: 5px;
+  gap: 10px;
+  margin: 30px auto;
 }
 
+/* Game Squares */
 .square {
-  font-size: 35px;
+  font-size: 42px;
   font-weight: bold;
-  background: white;
-  border: 2px solid black;
-  color: #2563eb;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(129, 140, 248, 0.6);
+  border-radius: 14px;
+  color: #60a5fa;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 
+  transition: all 0.25s ease;
+}
+
+.square:hover:not(:disabled) {
+  background: rgba(129, 140, 248, 0.25);
+  transform: scale(1.06);
+  border-color: #c084fc;
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.4);
 }
 
 .square:disabled {
   cursor: not-allowed;
+  opacity: 0.9;
 }
 
+/* Reset Button */
 .reset {
   margin-top: 20px;
+  padding: 14px 30px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .game {
+    padding: 20px 10px;
+  }
+
+  .game h1 {
+    font-size: 32px;
+  }
+
+  .board {
+    grid-template-columns: repeat(3, 85px);
+    grid-template-rows: repeat(3, 85px);
+    gap: 8px;
+  }
+
+  .square {
+    font-size: 35px;
+  }
+
+  .modes button {
+    padding: 11px 15px;
+    font-size: 13px;
+  }
+}
+/* X Player - Blue Glow */
+.square.x {
+  color: #38bdf8;
+  text-shadow:
+    0 0 5px #38bdf8,
+    0 0 15px #0ea5e9,
+    0 0 25px #0284c7;
+  animation: popIn 0.25s ease;
+}
+
+/* O Player - Pink Glow */
+.square.o {
+  color: #f472b6;
+  text-shadow:
+    0 0 5px #f472b6,
+    0 0 15px #ec4899,
+    0 0 25px #db2777;
+  animation: popIn 0.25s ease;
+}
+
+/* Move Animation */
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Winning Square Effect */
+.square.winner {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: #4ade80;
+  color: #4ade80;
+  box-shadow: 0 0 15px #4ade80,
+              0 0 30px rgba(74, 222, 128, 0.5);
 }

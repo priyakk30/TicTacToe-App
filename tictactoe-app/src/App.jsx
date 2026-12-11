@@ -287,7 +287,9 @@ function App() {
         {squares.map((square, index) => (
           <button
             key={index}
-            className="square"
+            className={`square ${
+        square === "X" ? "x" : square === "O" ? "o" : ""
+      }`}
             onClick={() => handleClick(index)}
             disabled={
               !!square ||
